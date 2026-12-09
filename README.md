@@ -28,20 +28,24 @@ Scaffolded with the New Project Layout. See
 
 ## Status
 
-Latest release: v0.1.0, built on psxrecomp pin I 0.1.23.
+Version 0.2.0 joins the two scenarios into one game. Disc 1 starts Leon and
+disc 2 starts Claire. Both are built in one installation and share one
+memory card folder. In Retro Launcher, choose the disc under Play.
 
-- Packages for Windows x64, Linux x64, macOS Apple Silicon and macOS Intel passed the CI build and package checks.
-- Replay check: on Windows, a build on pin I 0.1.23 played 1 of 1 recorded route to the end without a crash. That check compares memory, not the picture, and is not a play test.
+Version 0.1.0 shipped Leon alone; Claire was the separate repository
+`resident-evil-2-claire-recomp`. Results for each version are in its
+[release notes](https://github.com/alexbeavs-ps1-ports/resident-evil-2-recomp/releases).
+
 - Not claimed: full-game completion, audio fidelity or multiplayer. Setup and gameplay reports from Linux, macOS and Steam Deck are welcome.
 
-Known issues for the current version are in its [release notes](https://github.com/alexbeavs-ps1-ports/resident-evil-2-recomp/releases/tag/v0.1.0).
+## Layout
 
-## Known issues
-
-- Resident Evil 2 ships as two kits, one per disc: Leon (this repository) and Claire.
-  For now they are two separate installations, and memory cards must be copied from
-  one to the other by hand. A future update will support both discs in one
-  installation that shares its memory cards.
+| Path | What it holds |
+|---|---|
+| `set.toml` | The set: its programs, which disc boots which, the shared BIOS |
+| `CMakeLists.txt`, `codegen_setup.c/.h` | The set's setup program (`psxrecomp/tools/program_set.py init-host`) |
+| `programs/leon/` | Leon's project (SLUS-00748) |
+| `programs/claire/` | Claire's project (SLUS-00756) |
 
 <!-- retcomm-readme-launcher -->
 ## RetComM Launcher
@@ -85,17 +89,16 @@ Optional box art under `launcher_assets/img/` may come from
 ```bash
 git submodule update --init --recursive
 ./psxrecomp/tools/ci/build_emitters.sh
-python3 psxrecomp/psxrecomp_cli.py generate \
-  --config game.toml --project-root . --disc disc/<your>.cue
-cmake -S . -B build-release -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build-release --target psx-runtime
+python3 psxrecomp/psxrecomp_cli.py generate --config set.toml   --set-disc 1="disc/<disc 1>.cue" --set-disc 2="disc/<disc 2>.cue"
+python3 psxrecomp/psxrecomp_cli.py rebuild --config set.toml --build-dir build-release
 ```
 
-Zip prefix for CI artifacts: `residentevil2`.
+`build-release/` then holds `Resident_Evil_2_Leon` and `Resident_Evil_2_Claire`
+with one shared `saves/` folder.
 
 ## Symbols
 
-Progressive map: `symbols.toml` → `python3 tools/sync_symbols.py` →
+Progressive map: each program's `symbols.toml` → `python3 tools/sync_symbols.py` →
 `psx_symbols.h` (`PSX_FN_*`). See `psxrecomp/docs/SYMBOLS.md`.
 
 ## Framework pins
@@ -120,7 +123,7 @@ in release CI.
 
 ## Development history
 
-Older source and separate candidates are preserved as fixed tags. See [the archive and recovery instructions](docs/BRANCH_ARCHIVE.md).
+Older source and separate candidates are preserved as fixed tags. See [the archive and recovery instructions](programs/leon/docs/BRANCH_ARCHIVE.md).
 
 ## About this project
 

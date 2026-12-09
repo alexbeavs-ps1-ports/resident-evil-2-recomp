@@ -1,26 +1,17 @@
 [project]
-title = "Resident Evil 2 (USA Dual Shock Leon)"
+title = "Resident Evil 2"
 region = "USA"
 track = "recompilation"
 status = "source_prepared_unqualified"
 
 [retail_identity]
-disc_count = 1
-serials = ["SLUS-00748"]
-executable_paths = ["SLUS_007.48"]
-executable_sha256 = "e576348f64d015ecff6e1ce875a8924ee252ba7f3f9478b0917cbbdeb97db441"
-load_address = "0x80010000"
-entry_point = "0x80078408"
-program_model = "independent-program"
-
-[retail_identity.set]
-name = "resident-evil-2-dual-shock-usa"
-title = "Resident Evil 2"
+disc_count = 2
 serials = ["SLUS-00748", "SLUS-00756"]
-programs = ["leon", "claire"]
-program = "leon"
-exe_name = "Resident_Evil_2_Leon"
-shortcut = "Resident Evil 2 - Leon"
+executable_paths = ["SLUS_007.48", "SLUS_007.56"]
+program_model = "program-set"
+# One set: disc 1 boots Leon (programs/leon), disc 2 boots Claire (programs/claire).
+# Each program's own project-manifest.toml holds its executable identity.
+set_file = "set.toml"
 
 [bios]
 required = true

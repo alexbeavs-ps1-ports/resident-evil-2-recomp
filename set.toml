@@ -1,0 +1,43 @@
+# Resident Evil 2 (USA, Dual Shock): one game, two programs. Disc 1 boots Leon,
+# disc 2 boots Claire. Setup builds both from their own folders under programs/
+# and joins them into one folder that shares saves.
+[set]
+name = "resident-evil-2"
+title = "Resident Evil 2"
+exe_name = "Resident_Evil_2"
+bios_stem = "SCPH1001"
+serials = ["SLUS-00748", "SLUS-00756"]
+programs = ["leon", "claire"]
+
+[game]
+# name and the next keys are here only so that the set's setup program can load
+# this file and open its window. They are Leon's. No tool reads them as a
+# program's values: each program is generated and built from its own game.toml.
+name = "Resident Evil 2"
+exe = "programs/leon/disc/SLUS_007.48"
+load_address = "0x80010000"
+entry_pc = "0x80078408"
+text_size = "0x000F0800"
+stack_base = "0x801FFFF0"
+discs = ["disc/Resident Evil 2 - Dual Shock Ver. (USA) (Disc 1).cue", "disc/Resident Evil 2 - Dual Shock Ver. (USA) (Disc 2).cue"]
+disc_serials = ["SLUS-00748", "SLUS-00756"]
+
+[recompiler]
+# As above: read by the setup program's loader only.
+bios_config = "psxrecomp/bios/SCPH1001.toml"
+seeds = "programs/leon/seeds/ghidra_funcs.txt"
+out_dir = "generated"
+
+[program.leon]
+folder = "programs/leon"
+exe_name = "Resident_Evil_2_Leon"
+shortcut = "Resident Evil 2 - Leon"
+serials = ["SLUS-00748"]
+positions = [1]
+
+[program.claire]
+folder = "programs/claire"
+exe_name = "Resident_Evil_2_Claire"
+shortcut = "Resident Evil 2 - Claire"
+serials = ["SLUS-00756"]
+positions = [2]
