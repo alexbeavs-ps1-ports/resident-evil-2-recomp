@@ -434,7 +434,9 @@ jobs:
         # artifact, not the intent.
         ZIP=$(ls dist/resident-evil-2-*-"${{ matrix.artifact }}".zip | head -1)
         echo "checking ${ZIP}"
-        MANIFESTS=$(unzip -l "${ZIP}" | grep -c 'mods/bundled/.*/manifest\.toml' || true)
+        # A set ships no root mods/bundled: the catalog travels as the framework's
+        # mods/builtin/packages, which each program's rebuild stages beside its exe.
+        MANIFESTS=$(unzip -l "${ZIP}" | grep -cE 'mods/(bundled|builtin/packages)/.*/manifest\.toml' || true)
         echo "mod manifests in zip: ${MANIFESTS}"
         if [[ "${MANIFESTS}" -lt 1 ]]; then
           echo "::error::release zip ships no mod catalog (mods/bundled/*/manifest.toml)" >&2
