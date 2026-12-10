@@ -536,7 +536,7 @@ jobs:
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
         if ! git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
-          git tag -a "${TAG}" -m "rival-schools-recomp ${TAG}"
+          git tag -a "${TAG}" -m "resident-evil-2-recomp ${TAG}"
         fi
         if ! git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null 2>&1; then
           git push origin "refs/tags/${TAG}"

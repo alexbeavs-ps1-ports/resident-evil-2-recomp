@@ -130,5 +130,5 @@ Older source and separate candidates are preserved as fixed tags. See [the archi
 This hobby project uses substantial AI assistance. Source checks and recorded tests determine which changes are accepted. Game acceptance remains limited to the evidence recorded for each program.
 
 <!-- framework-pin -->
-**Framework:** `psxrecomp` and `recomp-ui` are submodules pinned to psxrecomp pin I 0.1.23 (psxrecomp `578bd3b`, recomp-ui `5302f1f`).
+**Framework:** `psxrecomp` and `recomp-ui` are submodules pinned to psxrecomp pin I 0.1.23 plus the one-window set launcher (psxrecomp `75c035e`, recomp-ui `5302f1f`).
 <!-- /framework-pin -->
